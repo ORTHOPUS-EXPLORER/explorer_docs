@@ -1,7 +1,0 @@
-########
-Hardware
-########
-
-.. toctree::
-   :titlesonly:
-   :hidden:
