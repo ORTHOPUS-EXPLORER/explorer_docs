@@ -1,23 +1,59 @@
-name: Deploy to FTP v2
+name: Build docs and deploy to FTP
 
 on:
-  # Trigger the workflow on push events to the main branch
   push:
     branches:
       - master
+  workflow_dispatch:
+
+# Never run two deployments at the same time; the newest one wins.
+concurrency:
+  group: ftp-deploy
+  cancel-in-progress: true
 
 jobs:
-  deploy:
+  build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install requirements
+        run: pip install -r requirements.txt
+
+      - name: Build HTML docs
+        run: make clean html
+
+      - name: Upload HTML as artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: html-docs
+          path: build/html/
+          retention-days: 30
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download HTML artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: html-docs
+          path: html/
 
       - name: Upload to FTP
-        uses: dennisameling/ftp-upload-action@v1
+        uses: SamKirkland/FTP-Deploy-Action@v4.4.0
         with:
           server: ${{ secrets.FTP_HOST }}
           username: ${{ secrets.FTP_USER }}
           password: ${{ secrets.FTP_PASSWORD }}
-          local_dir: ./build/html/
-          server_dir: ./
+          local-dir: ./html/
+          security: loose
