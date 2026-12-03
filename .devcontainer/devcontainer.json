@@ -1,0 +1,19 @@
+{
+  "name": "Explorer docs",
+  "image": "ghcr.io/orthopus-explorer/explorer_docs:latest",
+  "workspaceFolder": "/docs",
+  "workspaceMount": "source=${localWorkspaceFolder},target=/docs,type=bind",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": { "label": "Sphinx live preview", "onAutoForward": "silent" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "lextudio.restructuredtext",
+        "trond-snekvik.simple-rst",
+        "Anthropic.claude-code"
+      ]
+    }
+  }
+}
