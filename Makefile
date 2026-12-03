@@ -12,7 +12,13 @@ BUILDDIR      = build
 help:
 	@$(SPHINXBUILD) -M help "$(SOURCEDIR)" "$(BUILDDIR)" $(SPHINXOPTS) $(O)
 
-.PHONY: help Makefile
+.PHONY: help preview Makefile
+
+# Live preview: rebuild on change and serve on http://localhost:$(PORT)
+HOST ?= 127.0.0.1
+PORT ?= 8000
+preview:
+	sphinx-autobuild "$(SOURCEDIR)" "$(BUILDDIR)/html" --host $(HOST) --port $(PORT) --open-browser $(SPHINXOPTS) $(O)
 
 # Catch-all target: route all unknown targets to Sphinx using the new
 # "make mode" option.  $(O) is meant as a shortcut for $(SPHINXOPTS).
