@@ -18,7 +18,7 @@
 # -- Project information -----------------------------------------------------
 
 project = 'Explorer'
-copyright = '2024, ORTHOPUS'
+copyright = '%Y, ORTHOPUS'
 author = 'ORTHOPUS'
 
 # The full version, including alpha/beta/rc tags
