@@ -10,7 +10,7 @@ State diagram
 ==============
 
 
-.. image:: Images/IFU.png
+.. image:: Images/IFU_mode_0.png
 
 When the robot starts in Mode 0, it is in the retracted state (red indicator).
 To move the robot, you must first deploy it by switching to DEPLOY mode and pushing the joystick up.
@@ -22,7 +22,7 @@ Mode description
 
 
 * B1 :
-    * Left/Rigth : Move the robot from left and right in the world frame
+    * Left/Right : Move the robot from left and right in the world frame
     * Up/Down : Move the robot forward and backward in the world frame
 
 * SPEED : 
@@ -74,4 +74,4 @@ Status description
     * |ico4| Blue : Robot is in drink mode
 
 * Speed level indicator :
-    * |ico5| : Current speed level of the robot (1 to 9)
+    * |ico5| : Current speed level of the robot (1 to 4)
